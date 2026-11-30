@@ -1,7 +1,7 @@
 """
-Sensitivity: any OA status (open_access.is_oa:true) vs hybrid OA, OpenAlex,
-journals hybrid in 2019 or 2024 (main sample), years 2019 and 2024.
-Variants: all, hybrid, any_oa; full counting via authorships.countries. Resumable.
+OpenAlex extraction by OA status: research articles (type article) of the main-sample journals
+in 2019 and 2024, all articles and each OA status (hybrid, gold, diamond, bronze, green),
+counted by author country (full counting via authorships.countries). Resumable.
 Input : panel_jcy.csv, journals_eligible.csv
 Output: anyoa_country_journal_year.csv, anyoa_log.csv
 Usage : python3 14_extract_any_oa.py
@@ -19,9 +19,10 @@ os.chdir(os.environ.get("DATA_DIR", "data"))
 
 BASE = "https://api.openalex.org/works"
 YEARS = (2019, 2024)
-VARIANTS = {"all": None, "hybrid": "open_access.oa_status:hybrid", "any_oa": "open_access.is_oa:true"}
+VARIANTS = {"all": None, **{v: f"open_access.oa_status:{v}" for v in ("hybrid", "gold", "diamond", "bronze", "green")}}
 OUT = Path("anyoa_country_journal_year.csv")
 LOG = Path("anyoa_log.csv")
+
 API_KEY = os.environ.get("OPENALEX_API_KEY", "")
 EMAIL = os.environ.get("OPENALEX_EMAIL", "")
 S = requests.Session()

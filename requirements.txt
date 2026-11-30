@@ -4,3 +4,4 @@ requests>=2.31
 pycountry>=23.12
 pyreadr>=0.5
 openpyxl>=3.1
+pyfixest>=0.70
